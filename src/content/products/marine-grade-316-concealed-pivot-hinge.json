@@ -1,0 +1,22 @@
+{
+  "id": "mat-006",
+  "name": "Marine-Grade 316 Concealed Pivot Hinge",
+  "slug": "marine-grade-316-concealed-pivot-hinge",
+  "category": "hardware",
+  "brand": "BesiArsitek",
+  "sku": "PS-HW-PVT-06",
+  "shortDescription": "Engsel pivot tersembunyi stainless steel SS316 untuk pintu kayu solid hingga 180 kg.",
+  "fullDescription": "Menggunakan baja tahan karat grade marine SS316 yang tidak berkarat di area tepi pantai. Dilengkapi hydraulic soft-close untuk pintu utama villa berukuran besar.",
+  "specifications": {
+    "Material": "Stainless Steel 316 Marine Grade",
+    "Kapasitas Beban": "Maks. 180 kg",
+    "Ketebalan Pintu": "45 – 75 mm",
+    "Finishing": "Brushed Bronze / Matte Black PVD",
+    "Fitur": "Self-closing 90° hold-open"
+  },
+  "featuredImage": "../../assets/images/materials/pivot-hinge-316.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "project_only",
+  "unit": "set"
+}

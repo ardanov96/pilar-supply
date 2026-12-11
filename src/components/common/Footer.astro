@@ -1,0 +1,68 @@
+---
+import CoBrandingBadge from './CoBrandingBadge.astro';
+import { SITE_CONFIG } from '../../lib/constants';
+---
+
+<footer class="border-t border-stone-800 bg-pilar-ink text-stone-300">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5 space-y-4">
+        <div>
+          <span class="text-lg font-bold tracking-tight text-white">PILAR SUPPLY</span>
+          <p class="mt-1 text-sm text-stone-400">Supplier Bahan Bangunan Villa, Resort &amp; Proyek Komersial.</p>
+        </div>
+        <p class="text-sm leading-relaxed text-stone-400">
+          Stok gudang Bali siap kirim, harga grosir kontraktor, dan dukungan sampel material
+          langsung ke kantor atau lokasi proyek Anda.
+        </p>
+        <CoBrandingBadge variant="dark" compact />
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white">
+            Layanan Cepat
+          </h3>
+          <ul class="mt-3 space-y-2.5 text-sm">
+            <li><a href="/catalog" class="hover:text-white transition-colors">Semua Produk</a></li>
+            <li><a href="/proyek" class="hover:text-white transition-colors">Proyek Terpasang</a></li>
+            <li><a href="/kirim-boq" class="hover:text-white transition-colors">Kirim RAB / BoQ</a></li>
+            <li><a href="/minta-sampel" class="hover:text-white transition-colors">Pesan Sample Box</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white">
+            Kategori Produk
+          </h3>
+          <ul class="mt-3 space-y-2.5 text-sm">
+            <li><a href="/catalog?category=flooring" class="hover:text-white transition-colors">Lantai &amp; Batu Alam</a></li>
+            <li><a href="/catalog?category=sanitary" class="hover:text-white transition-colors">Sanitair &amp; Kamar Mandi</a></li>
+            <li><a href="/catalog?category=finishing" class="hover:text-white transition-colors">Cat &amp; Finishing Dinding</a></li>
+            <li><a href="/catalog?category=structural" class="hover:text-white transition-colors">Waterproofing &amp; Struktur</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-2 sm:col-span-1">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white">
+            Gudang &amp; Showroom
+          </h3>
+          <ul class="mt-3 space-y-2.5 text-sm text-stone-400">
+            <li>{SITE_CONFIG.showroomAddress}</li>
+            <li>{SITE_CONFIG.operatingHours}</li>
+            <li>
+              <a href={`mailto:${SITE_CONFIG.contactEmail}`} class="text-emerald-400 hover:underline">
+                {SITE_CONFIG.contactEmail}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-stone-800 pt-6 text-xs text-stone-500 sm:flex-row sm:items-center">
+      <p>&copy; {new Date().getFullYear()} Pilar Supply ({SITE_CONFIG.domain}). All rights reserved.</p>
+      <p>Melayani pengiriman proyek se-Bali &amp; seluruh Indonesia.</p>
+    </div>
+  </div>
+</footer>

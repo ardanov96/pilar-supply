@@ -1,0 +1,46 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import BoQUploadForm from '../components/forms/BoQUploadForm.astro';
+---
+
+<MainLayout
+  title="Kirim BoQ / RAB Proyek — Pilar Supply"
+  description="Upload dokumen BoQ / RAB (.pdf, .xlsx, .dwg) untuk estimasi harga grosir B2B dari Pilar Supply."
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-5 lg:col-span-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-emerald-700">
+          Layanan Penawaran Cepat
+        </p>
+        <h1 class="font-serif text-4xl font-bold text-pilar-ink">
+          Kirim RAB / BoQ, Dapat Harga Grosir Proyek
+        </h1>
+        <p class="text-sm leading-relaxed text-stone-600 sm:text-base">
+          Tidak perlu cari harga satu per satu. Kirimkan daftar belanja material proyek Anda
+          di sini — tim sales kami langsung hitungkan total harga kontraktor, diskon volume,
+          serta estimasi ongkir ke lokasi.
+        </p>
+
+        <ul class="space-y-3 rounded-2xl border border-sand-200 bg-white p-5 text-sm text-stone-700">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-700"></span>
+            <span>Penawaran harga grosir &amp; cek stok gudang Bali dikirim maksimal 1x24 jam.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-700"></span>
+            <span>Bisa minta opsi material setara yang lebih hemat budget dari tim Tika Jaya Group.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-700"></span>
+            <span>Terima file PDF, Excel (.xlsx/.csv), maupun gambar kerja (.dwg).</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7">
+        <BoQUploadForm />
+      </div>
+    </div>
+  </section>
+</MainLayout>

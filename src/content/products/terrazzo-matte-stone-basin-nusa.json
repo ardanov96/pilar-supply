@@ -1,0 +1,22 @@
+{
+  "id": "mat-002",
+  "name": "Terrazzo Matte Stone Basin — Nusa Series",
+  "slug": "terrazzo-matte-stone-basin-nusa",
+  "category": "sanitary",
+  "brand": "Nusa Bathware",
+  "sku": "PS-SN-TER-02",
+  "shortDescription": "Wastafel terrazzo cor solid dengan lapisan matte nano-sealant anti noda untuk kamar mandi villa.",
+  "fullDescription": "Dibuat dari agregat batu alam Bali dan semen putih berkekuatan tinggi, dilapisi proteksi hidrofobik untuk penggunaan intensif di hospitality dan hunian mewah.",
+  "specifications": {
+    "Dimensi": "520 x 380 x 145 mm",
+    "Material": "Cast Mineral Terrazzo",
+    "Finishing": "Matte Honed + Nano Sealant",
+    "Lubang Drain": "45 mm Standar Internasional",
+    "Berat": "16.5 kg"
+  },
+  "featuredImage": "../../assets/images/materials/terrazzo-basin.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "unit"
+}

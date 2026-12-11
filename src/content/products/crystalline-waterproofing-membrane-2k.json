@@ -1,0 +1,22 @@
+{
+  "id": "mat-004",
+  "name": "Crystalline Waterproofing Membrane 2K",
+  "slug": "crystalline-waterproofing-membrane-2k",
+  "category": "structural",
+  "brand": "TikaShield Pro",
+  "sku": "PS-ST-WPM-04",
+  "shortDescription": "Pelapis kedap air dua komponen fleksibel untuk dak beton, kolam renang, dan area basah.",
+  "fullDescription": "Sistem waterproofing semen-polimer dua komponen yang mampu menjembatani retak rambut hingga 1.5 mm dan tahan tekanan air positif maupun negatif pada struktur kolam renang.",
+  "specifications": {
+    "Kemasan": "Set 35 kg (25 kg Powder + 10 L Liquid)",
+    "Daya Sebar": "14 – 16 m2 / set (2 lapis)",
+    "Elongasi": "> 120%",
+    "Tekanan Hidrostatis": "Tahan hingga 7 bar",
+    "Aplikasi": "Kolam Renang, Rooftop, Kamar Mandi"
+  },
+  "featuredImage": "../../assets/images/materials/waterproofing-2k.jpg",
+  "isArchitectApproved": false,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "set"
+}

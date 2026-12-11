@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../layouts/MainLayout.astro';
+import SampleBoxForm from '../components/forms/SampleBoxForm.astro';
+
+const products = await getCollection('products');
+const productNames = products.map((p) => `${p.data.name} (${p.data.sku})`);
+---
+
+<MainLayout
+  title="Pesan Material Sample Box — Pilar Supply"
+  description="Arsitek & desainer interior dapat memesan kotak sampel material fisik gratis ke studio atau lokasi proyek di Bali."
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-5 lg:col-span-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-amber-700">
+          Khusus Arsitek &amp; Pemilik Proyek
+        </p>
+        <h1 class="font-serif text-4xl font-bold text-pilar-ink">
+          Pesan Sample Box Gratis ke Studio Anda
+        </h1>
+        <p class="text-sm leading-relaxed text-stone-600 sm:text-base">
+          Cek warna asli, tekstur batu, dan kualitas finishing langsung di tangan sebelum
+          klien Anda menyetujui pembelian material dalam jumlah besar.
+        </p>
+
+        <ul class="space-y-3 rounded-2xl border border-sand-200 bg-white p-5 text-sm text-stone-700">
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-700"></span>
+            <span>Gratis ongkir sampel untuk area Denpasar, Badung (Canggu, Seminyak, Uluwatu), &amp; Ubud.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-700"></span>
+            <span>Sudah termasuk kartu ukuran, daya sebar, dan daftar harga proyek.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7">
+        <SampleBoxForm productNames={productNames} />
+      </div>
+    </div>
+  </section>
+</MainLayout>

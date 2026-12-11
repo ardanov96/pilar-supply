@@ -1,0 +1,171 @@
+---
+import { SITE_CONFIG } from '../../lib/constants';
+
+interface Props {
+  productNames?: string[];
+}
+
+const { productNames = [] } = Astro.props;
+---
+
+<form
+  id="sample-box-form"
+  data-endpoint={SITE_CONFIG.formEndpoint}
+  data-wa-number={SITE_CONFIG.whatsappNumber}
+  class="space-y-5 rounded-2xl border border-sand-200 bg-white p-6 shadow-sm sm:p-8"
+>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="sample-name" class="block text-sm font-semibold text-pilar-ink">
+        Nama Arsitek / Desainer <span class="text-rose-600">*</span>
+      </label>
+      <input
+        id="sample-name"
+        name="specifierName"
+        type="text"
+        required
+        placeholder="Contoh: Nadia Pratama"
+        class="mt-1.5 w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+      />
+    </div>
+
+    <div>
+      <label for="sample-studio" class="block text-sm font-semibold text-pilar-ink">
+        Nama Studio / Firma <span class="text-rose-600">*</span>
+      </label>
+      <input
+        id="sample-studio"
+        name="studio"
+        type="text"
+        required
+        placeholder="Nama Studio Arsitektur / Interior"
+        class="mt-1.5 w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+      />
+    </div>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="sample-wa" class="block text-sm font-semibold text-pilar-ink">
+        Nomor WhatsApp <span class="text-rose-600">*</span>
+      </label>
+      <input
+        id="sample-wa"
+        name="whatsapp"
+        type="tel"
+        required
+        placeholder="0812xxxxxxxx"
+        class="mt-1.5 w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+      />
+    </div>
+
+    <div>
+      <label for="sample-project" class="block text-sm font-semibold text-pilar-ink">
+        Nama / Lokasi Proyek
+      </label>
+      <input
+        id="sample-project"
+        name="projectName"
+        type="text"
+        placeholder="Contoh: Villa Boutique Canggu"
+        class="mt-1.5 w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label for="sample-address" class="block text-sm font-semibold text-pilar-ink">
+      Alamat Pengiriman Sample Box <span class="text-rose-600">*</span>
+    </label>
+    <textarea
+      id="sample-address"
+      name="address"
+      rows="2"
+      required
+      placeholder="Alamat lengkap studio atau kantor penerima sampel fisik..."
+      class="mt-1.5 w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+    ></textarea>
+  </div>
+
+  {
+    productNames.length > 0 && (
+      <fieldset>
+        <legend class="block text-sm font-semibold text-pilar-ink">
+          Pilih Material yang Ingin Disertakan (Maks. 5)
+        </legend>
+        <div class="mt-2 grid gap-2 sm:grid-cols-2">
+          {productNames.map((item) => (
+            <label class="flex items-center gap-2.5 rounded-lg border border-sand-200 bg-sand-50 px-3 py-2 text-xs font-medium text-stone-800 hover:border-emerald-700">
+              <input
+                type="checkbox"
+                name="materials"
+                value={item}
+                class="h-4 w-4 rounded border-stone-300 text-emerald-700 focus:ring-emerald-700"
+              />
+              <span>{item}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )
+  }
+
+  <div id="sample-status" class="hidden rounded-lg border px-4 py-3 text-sm" role="status"></div>
+
+  <button
+    type="submit"
+    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-pilar-ink px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
+  >
+    Kirim Sample Box Gratis ke Lokasi Saya
+  </button>
+</form>
+
+<script>
+  const form = document.getElementById('sample-box-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('sample-status');
+
+  if (form && statusEl) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const endpoint = form.dataset.endpoint || '';
+      const waNumber = form.dataset.waNumber || '6281100000000';
+      const formData = new FormData(form);
+      const selectedMaterials = formData.getAll('materials').join(', ') || 'Paket kurasi standar Studio 3 Bali';
+
+      const summary = [
+        'Halo Pilar Supply, saya ingin memesan Material Sample Box:',
+        `- Nama: ${formData.get('specifierName')}`,
+        `- Studio: ${formData.get('studio')}`,
+        `- WhatsApp: ${formData.get('whatsapp')}`,
+        `- Proyek: ${formData.get('projectName') || '-'}`,
+        `- Alamat Kirim: ${formData.get('address')}`,
+        `- Material Pilihan: ${selectedMaterials}`,
+      ].join('\n');
+
+      if (endpoint) {
+        try {
+          const response = await fetch(endpoint, { method: 'POST', body: formData });
+          if (response.ok) {
+            statusEl.className = 'rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900';
+            statusEl.textContent = 'Permintaan Sample Box tercatat! Tim kami akan mengonfirmasi jadwal pengiriman via WhatsApp.';
+            statusEl.classList.remove('hidden');
+            form.reset();
+            return;
+          }
+        } catch {
+          // Fallback ke WhatsApp
+        }
+      }
+
+      statusEl.className = 'rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900';
+      statusEl.textContent = 'Mengarahkan permintaan Sample Box Anda ke WhatsApp Pilar Supply...';
+      statusEl.classList.remove('hidden');
+
+      window.open(
+        `https://wa.me/${waNumber}?text=${encodeURIComponent(summary)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    });
+  }
+</script>

@@ -1,0 +1,46 @@
+---
+interface Props {
+  variant?: 'light' | 'dark';
+  compact?: boolean;
+}
+
+const { variant = 'light', compact = false } = Astro.props;
+
+const pillClass =
+  variant === 'dark'
+    ? 'border-stone-700 bg-stone-800/80 text-stone-200'
+    : 'border-sand-200 bg-white text-stone-700';
+
+const labelClass = variant === 'dark' ? 'text-stone-400' : 'text-stone-500';
+const brandClass = variant === 'dark' ? 'text-white' : 'text-pilar-ink';
+---
+
+<div class:list={['flex flex-wrap items-center gap-2.5', compact ? 'text-xs' : 'text-xs sm:text-sm']}>
+  <a
+    href="https://tikajaya.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    class:list={[
+      'inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 transition-colors hover:border-emerald-700',
+      pillClass,
+    ]}
+  >
+    <span class="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
+    <span class={labelClass}>A Member of</span>
+    <strong class:list={['font-semibold', brandClass]}>Tika Jaya Group</strong>
+  </a>
+
+  <a
+    href="https://studio3bali.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    class:list={[
+      'inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 transition-colors hover:border-amber-700',
+      pillClass,
+    ]}
+  >
+    <span class="h-2 w-2 rounded-full bg-amber-600" aria-hidden="true"></span>
+    <span class={labelClass}>Curated by</span>
+    <strong class:list={['font-semibold', brandClass]}>Studio 3 Bali</strong>
+  </a>
+</div>

@@ -1,0 +1,40 @@
+---
+import { buildWhatsAppQuoteUrl } from '../../lib/whatsapp';
+
+interface Props {
+  productName: string;
+  sku: string;
+  unit?: string;
+  class?: string;
+  label?: string;
+}
+
+const {
+  productName,
+  sku,
+  unit = 'm2',
+  class: className = '',
+  label = 'Cek Stok & Minta Harga WA',
+} = Astro.props;
+
+const href = buildWhatsAppQuoteUrl({ productName, sku, unit });
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-wa-quote
+  data-product={productName}
+  data-sku={sku}
+  data-unit={unit}
+  class:list={[
+    'inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800',
+    className,
+  ]}
+>
+  <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+  </svg>
+  <span>{label}</span>
+</a>

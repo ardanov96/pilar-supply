@@ -1,0 +1,25 @@
+{
+  "id": "mat-001",
+  "name": "Travertine Beige Slab 60x120",
+  "slug": "travertine-beige-slab-60x120",
+  "category": "flooring",
+  "brand": "Pilar Select",
+  "sku": "PS-FL-TRV-01",
+  "shortDescription": "Slab travertine arsitektural dengan tekstur alur alami dan ketahanan tinggi untuk iklim tropis.",
+  "fullDescription": "Material lantai dan dinding kelas arsitektural yang tahan terhadap kelembaban tinggi Bali. Dikurasi khusus oleh Studio 3 Bali untuk villa, resort, dan area pool deck tropis modern.",
+  "specifications": {
+    "Ukuran": "60 x 120 cm",
+    "Ketebalan": "10 mm",
+    "Surface Finish": "Honed / Matt Anti-Slip (R11)",
+    "Daya Serap Air": "< 0.5%",
+    "Aplikasi": "Indoor & Outdoor Pool Deck"
+  },
+  "featuredImage": "../../assets/images/materials/travertine-beige.jpg",
+  "galleryImages": [
+    "../../assets/images/materials/travertine-beige-detail.jpg"
+  ],
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "m2"
+}

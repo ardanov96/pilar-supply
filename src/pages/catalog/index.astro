@@ -1,0 +1,212 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+import ProductCard from '../../components/catalog/ProductCard.astro';
+import { CATEGORY_LABELS, STOCK_STATUS_META } from '../../lib/constants';
+
+const products = await getCollection('products');
+const categories = Object.entries(CATEGORY_LABELS);
+const stockStatuses = Object.entries(STOCK_STATUS_META);
+---
+
+<MainLayout
+  title="Katalog Material Bangunan B2B — Pilar Supply"
+  description="Telusuri katalog material arsitektural dan konstruksi B2B terkurasi Studio 3 Bali & Tika Jaya Group."
+>
+  <section class="border-b border-sand-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-emerald-700">
+            Stok &amp; Harga Proyek
+          </p>
+          <h1 class="mt-1.5 font-serif text-4xl font-bold text-pilar-ink">
+            Daftar Material Bangunan
+          </h1>
+          <p class="mt-2 max-w-2xl text-sm text-stone-600 sm:text-base">
+            Pilih kategori atau cari nama barang yang Anda butuhkan. Klik tombol WhatsApp pada
+            produk untuk cek stok gudang Bali dan dapatkan harga kontraktor.
+          </p>
+        </div>
+        <a
+          href="/kirim-boq"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg border border-emerald-700 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
+        >
+          Butuh banyak item sekaligus? Kirim RAB &rarr;
+        </a>
+      </div>
+
+      <!-- Department Quick Pills -->
+      <div class="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori cepat">
+        <button
+          type="button"
+          data-cat-pill="all"
+          class="rounded-full border border-pilar-ink bg-pilar-ink px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+        >
+          Semua ({products.length})
+        </button>
+        {
+          categories.map(([key, label]) => {
+            const count = products.filter((p) => p.data.category === key).length;
+            return (
+              <button
+                type="button"
+                data-cat-pill={key}
+                class="rounded-full border border-sand-200 bg-sand-50 px-3.5 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-emerald-700 hover:text-emerald-800"
+              >
+                {label} ({count})
+              </button>
+            );
+          })
+        }
+      </div>
+
+      <!-- Search & Stock Filters -->
+      <div class="mt-5 grid gap-4 rounded-xl border border-sand-200 bg-sand-50 p-4 sm:grid-cols-12">
+        <div class="sm:col-span-5">
+          <label for="catalog-search" class="sr-only">Cari material atau SKU</label>
+          <input
+            id="catalog-search"
+            type="search"
+            placeholder="Cari nama material, brand, atau SKU..."
+            class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+          />
+        </div>
+
+        <div class="sm:col-span-4">
+          <label for="catalog-category" class="sr-only">Filter kategori</label>
+          <select
+            id="catalog-category"
+            class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+          >
+            <option value="all">Semua Departemen Material</option>
+            {categories.map(([key, label]) => <option value={key}>{label}</option>)}
+          </select>
+        </div>
+
+        <div class="sm:col-span-3">
+          <label for="catalog-stock" class="sr-only">Filter status stok</label>
+          <select
+            id="catalog-stock"
+            class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
+          >
+            <option value="all">Semua Status Stok</option>
+            {stockStatuses.map(([key, meta]) => <option value={key}>{meta.label}</option>)}
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-6 flex items-center justify-between text-sm text-stone-600">
+      <p>
+        Menampilkan <strong id="catalog-count">{products.length}</strong> dari {products.length} SKU
+      </p>
+      <button
+        id="catalog-reset"
+        type="button"
+        class="hidden font-semibold text-emerald-800 hover:underline"
+      >
+        Reset Filter
+      </button>
+    </div>
+
+    <div id="catalog-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {products.map((product) => <ProductCard product={product} />)}
+    </div>
+
+    <div
+      id="catalog-empty"
+      class="hidden rounded-2xl border border-dashed border-stone-300 bg-white p-12 text-center"
+    >
+      <p class="font-serif text-2xl font-bold text-pilar-ink">Barang belum ketemu di daftar ini?</p>
+      <p class="mt-2 text-sm text-stone-600">
+        Kirimkan daftar RAB Anda — tim kami bisa mencarikan material yang sesuai budget dan jadwal proyek.
+      </p>
+      <a
+        href="/kirim-boq"
+        class="mt-5 inline-flex items-center justify-center rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+      >
+        Kirim RAB via Form / WA
+      </a>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const searchInput = document.getElementById('catalog-search') as HTMLInputElement | null;
+  const categorySelect = document.getElementById('catalog-category') as HTMLSelectElement | null;
+  const stockSelect = document.getElementById('catalog-stock') as HTMLSelectElement | null;
+  const countEl = document.getElementById('catalog-count');
+  const emptyEl = document.getElementById('catalog-empty');
+  const resetBtn = document.getElementById('catalog-reset');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-product-card]'));
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cat-pill]'));
+
+  const params = new URLSearchParams(window.location.search);
+  const initialCategory = params.get('category');
+  const initialQuery = params.get('q');
+
+  if (initialQuery && searchInput) {
+    searchInput.value = initialQuery;
+  }
+  if (initialCategory && categorySelect) {
+    const hasOption = Array.from(categorySelect.options).some((o) => o.value === initialCategory);
+    if (hasOption) categorySelect.value = initialCategory;
+  }
+
+  function syncPills(activeCat: string) {
+    for (const pill of pills) {
+      const isMatch = pill.dataset.catPill === activeCat;
+      pill.className = isMatch
+        ? 'rounded-full border border-pilar-ink bg-pilar-ink px-3.5 py-1.5 text-xs font-semibold text-white transition-colors'
+        : 'rounded-full border border-sand-200 bg-sand-50 px-3.5 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-emerald-700 hover:text-emerald-800';
+    }
+  }
+
+  function applyFilters() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    const cat = categorySelect?.value || 'all';
+    const stock = stockSelect?.value || 'all';
+
+    syncPills(cat);
+
+    let visible = 0;
+    for (const card of cards) {
+      const matchSearch = !q || (card.dataset.search || '').includes(q);
+      const matchCat = cat === 'all' || card.dataset.category === cat;
+      const matchStock = stock === 'all' || card.dataset.stock === stock;
+      const show = matchSearch && matchCat && matchStock;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    }
+
+    if (countEl) countEl.textContent = String(visible);
+    if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+    if (resetBtn) {
+      resetBtn.classList.toggle('hidden', !q && cat === 'all' && stock === 'all');
+    }
+  }
+
+  for (const pill of pills) {
+    pill.addEventListener('click', () => {
+      if (categorySelect && pill.dataset.catPill) {
+        categorySelect.value = pill.dataset.catPill;
+        applyFilters();
+      }
+    });
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+  categorySelect?.addEventListener('change', applyFilters);
+  stockSelect?.addEventListener('change', applyFilters);
+  resetBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    if (categorySelect) categorySelect.value = 'all';
+    if (stockSelect) stockSelect.value = 'all';
+    applyFilters();
+  });
+
+  applyFilters();
+</script>

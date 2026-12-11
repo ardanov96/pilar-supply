@@ -1,0 +1,22 @@
+{
+  "id": "mat-005",
+  "name": "Recessed Architectural Downlight IP65 2700K",
+  "slug": "recessed-architectural-downlight-ip65",
+  "category": "lighting",
+  "brand": "LumenTropik",
+  "sku": "PS-LT-RDL-05",
+  "shortDescription": "Downlight anti-silau CRI 95+ dengan proteksi IP65 untuk kamar mandi dan teras outdoor.",
+  "fullDescription": "Dirancang untuk pencahayaan hangat arsitektural (2700K) dengan deep-baffle anti-glare. Bodi die-cast aluminium berlapis anti-korosi udara laut Bali.",
+  "specifications": {
+    "Daya": "12 Watt (Bridgelux LED)",
+    "Color Rendering": "CRI > 95, 2700K Warm White",
+    "Cut-out": "75 mm",
+    "Proteksi": "IP65 Wet Area & Coastal Grade",
+    "Driver": "Dimmable Triac / DALI Opsional"
+  },
+  "featuredImage": "../../assets/images/materials/architectural-downlight.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "pre_order",
+  "unit": "unit"
+}

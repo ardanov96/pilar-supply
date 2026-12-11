@@ -1,0 +1,22 @@
+{
+  "id": "mat-003",
+  "name": "Limewash Mineral Plaster — Warm Sand",
+  "slug": "limewash-mineral-plaster-warm-sand",
+  "category": "finishing",
+  "brand": "Kapur Nusantara",
+  "sku": "PS-FN-LMW-03",
+  "shortDescription": "Plaster kapur mineral breathable yang mencegah jamur dan pengelupasan di area lembab pesisir.",
+  "fullDescription": "Formulasi mineral alami tanpa VOC yang memberi kedalaman tekstur organik khas arsitektur tropis. Telah diuji di proyek pesisir Uluwatu dan Canggu oleh tim Tika Jaya Group.",
+  "specifications": {
+    "Kemasan": "20 kg / pail",
+    "Daya Sebar": "12 – 15 m2 (2 lapis)",
+    "VOC": "0 g/L (Zero VOC)",
+    "Ketahanan": "Anti-jamur & UV resistant",
+    "Aplikasi": "Dinding Interior & Eksterior Terlindung"
+  },
+  "featuredImage": "../../assets/images/materials/limewash-sand.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "pail"
+}

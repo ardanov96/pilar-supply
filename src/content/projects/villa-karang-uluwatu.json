@@ -1,0 +1,21 @@
+{
+  "id": "prj-001",
+  "title": "Villa Karang Cliffside — Uluwatu",
+  "slug": "villa-karang-uluwatu",
+  "location": "Uluwatu, Bali",
+  "year": "2025",
+  "architect": "Studio 3 Bali",
+  "contractor": "Tika Jaya Group",
+  "heroImage": "../../assets/images/projects/villa-karang-hero.jpg",
+  "galleryImages": [
+    "../../assets/images/projects/villa-karang-hero.jpg",
+    "../../assets/images/projects/villa-karang-detail.jpg"
+  ],
+  "usedMaterialSkus": [
+    "PS-FL-TRV-01",
+    "PS-FN-LMW-03",
+    "PS-ST-WPM-04",
+    "PS-HW-PVT-06"
+  ],
+  "description": "Villa 4 kamar tidur di tebing kapur Uluwatu yang memadukan travertine anti-slip, dinding limewash mineral breathable, dan hardware SS316 tahan korosi udara laut."
+}

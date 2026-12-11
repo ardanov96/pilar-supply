@@ -1,0 +1,324 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import MainLayout from '../layouts/MainLayout.astro';
+import CoBrandingBadge from '../components/common/CoBrandingBadge.astro';
+import ProductCard from '../components/catalog/ProductCard.astro';
+import { CATEGORY_LABELS, STOCK_STATUS_META } from '../lib/constants';
+
+const products = await getCollection('products');
+const projects = await getCollection('projects');
+
+const featuredProducts = products.slice(0, 6);
+const heroPreviewProducts = products.slice(0, 3);
+
+const departmentMeta: Record<string, { subtitle: string; iconPath: string }> = {
+  flooring: {
+    subtitle: 'Travertine, Granite Slab, Pool Deck',
+    iconPath: 'M4 5a1 1 0 011-1h6v7H4V5zm9-1h6a1 1 0 011 1v6h-7V4zM4 13h7v7H5a1 1 0 01-1-1v-6zm9 0h7v6a1 1 0 01-1 1h-6v-7z',
+  },
+  sanitary: {
+    subtitle: 'Wastafel Terrazzo, Kran, Sanitair',
+    iconPath: 'M4 12h16v3a5 5 0 01-5 5H9a5 5 0 01-5-5v-3zm3-5a3 3 0 016 0v5H7V7z',
+  },
+  finishing: {
+    subtitle: 'Limewash Plaster, Cat Mineral, Coating',
+    iconPath: 'M4 6a2 2 0 012-2h10a2 2 0 012 2v3a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm6 5v4m0 0l-2 5h4l-2-5z',
+  },
+  structural: {
+    subtitle: 'Waterproofing Kolam, Perekat, Sealant',
+    iconPath: 'M3 7l9-4 9 4-9 4-9-4zm0 5l9 4 9-4m-18 5l9 4 9-4',
+  },
+  lighting: {
+    subtitle: 'Downlight IP65, Lampu Tahan Udara Laut',
+    iconPath: 'M9 18h6m-5 3h4M12 3a6 6 0 00-4 10.47V16h8v-2.53A6 6 0 0012 3z',
+  },
+  hardware: {
+    subtitle: 'Engsel Pivot SS316, Kunci & Handle Pintu',
+    iconPath: 'M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2zm8 8a1 1 0 110 2 1 1 0 010-2z',
+  },
+};
+
+const categoryEntries = Object.entries(CATEGORY_LABELS);
+---
+
+<MainLayout>
+  <!-- Storefront Split Hero -->
+  <section class="border-b border-sand-200 bg-gradient-to-br from-sand-100 via-sand-50 to-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-6 lg:col-span-7">
+          <CoBrandingBadge />
+
+          <h1 class="font-serif text-4xl font-bold tracking-tight text-pilar-ink sm:text-5xl lg:text-[3.3rem] lg:leading-[1.08]">
+            Material Bangunan Villa &amp; Proyek Bali — Stok Ready, Harga Kontraktor.
+          </h1>
+
+          <p class="max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg">
+            Beli langsung dari supplier proyek: batu alam, sanitair terrazzo, waterproofing
+            kolam, hingga engsel anti-karat SS316. Semua stok teruji di proyek nyata
+            <strong>Tika Jaya Group</strong> &amp; standar desain <strong>Studio 3 Bali</strong>.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a
+              href="/catalog"
+              class="inline-flex items-center justify-center rounded-lg bg-pilar-ink px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
+            >
+              Lihat Semua Produk
+            </a>
+            <a
+              href="/kirim-boq"
+              class="inline-flex items-center justify-center rounded-lg bg-emerald-700 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
+            >
+              Kirim RAB, Minta Harga Grosir
+            </a>
+            <a
+              href="/minta-sampel"
+              class="inline-flex items-center justify-center rounded-lg border border-stone-300 bg-white px-5 py-3.5 text-sm font-semibold text-pilar-ink transition-colors hover:bg-sand-100"
+            >
+              Pesan Sample Box Gratis
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Storefront Spec Board -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-sand-200 bg-white p-5 shadow-md">
+            <div class="flex items-center justify-between border-b border-sand-200 pb-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                  Gudang Seminyak, Bali
+                </p>
+                <p class="text-sm font-semibold text-pilar-ink">Stok Siap Kirim Hari Ini</p>
+              </div>
+              <a href="/catalog" class="text-xs font-semibold text-emerald-800 hover:underline">
+                Semua Produk &rarr;
+              </a>
+            </div>
+
+            <div class="mt-4 space-y-3">
+              {
+                heroPreviewProducts.map((item) => {
+                  const stock = STOCK_STATUS_META[item.data.stockStatus];
+                  return (
+                    <a
+                      href={`/catalog/${item.data.slug}`}
+                      class="flex items-center gap-3.5 rounded-xl border border-sand-100 bg-sand-50/70 p-2.5 transition-colors hover:border-emerald-700 hover:bg-white"
+                    >
+                      <Image
+                        src={item.data.featuredImage}
+                        alt={item.data.name}
+                        width={160}
+                        height={120}
+                        class="h-14 w-16 shrink-0 rounded-lg object-cover border border-sand-200"
+                      />
+                      <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold text-pilar-ink">
+                          {item.data.name}
+                        </p>
+                        <p class="mt-0.5 font-mono text-[11px] text-pilar-muted">
+                          {item.data.sku} &middot; Jual per {item.data.unit}
+                        </p>
+                      </div>
+                      <span
+                        class:list={[
+                          'shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold',
+                          stock.badgeClass,
+                        ]}
+                      >
+                        {stock.label}
+                      </span>
+                    </a>
+                  );
+                })
+              }
+            </div>
+
+            <div class="mt-4 rounded-xl bg-pilar-ink p-3.5 text-white flex items-center justify-between gap-3">
+              <div class="text-xs">
+                <p class="font-semibold">Punya daftar belanja proyek (RAB)?</p>
+                <p class="text-stone-400">Kirim file PDF/Excel, penawaran keluar dalam 24 jam.</p>
+              </div>
+              <a
+                href="/kirim-boq"
+                class="shrink-0 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+              >
+                Kirim RAB
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contractor & Architect Trust Strip -->
+  <section class="border-b border-sand-200 bg-white">
+    <div class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div class="flex items-start gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-800 font-bold text-sm">
+          01
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-pilar-ink">Kirim Cepat dari Bali</h2>
+          <p class="mt-0.5 text-xs text-stone-600">Armada kami antar langsung ke lokasi proyek.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-800 font-bold text-sm">
+          02
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-pilar-ink">Diskon Volume Proyek</h2>
+          <p class="mt-0.5 text-xs text-stone-600">Makin besar order RAB, makin hemat harga satuan.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-800 font-bold text-sm">
+          03
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-pilar-ink">Standar Villa &amp; Resort</h2>
+          <p class="mt-0.5 text-xs text-stone-600">Dipilih langsung oleh tim arsitek Studio 3 Bali.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-800 font-bold text-sm">
+          04
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-pilar-ink">Awet di Iklim Pesisir</h2>
+          <p class="mt-0.5 text-xs text-stone-600">Anti-jamur &amp; tahan karat udara laut Bali.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Department / Category Shelf -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-emerald-700">
+          Belanja per Kategori
+        </p>
+        <h2 class="mt-1 font-serif text-3xl font-bold text-pilar-ink">
+          Cari Material Sesuai Kebutuhan Proyek
+        </h2>
+      </div>
+      <a href="/catalog" class="text-sm font-semibold text-emerald-800 hover:underline">
+        Lihat semua {products.length} produk &rarr;
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        categoryEntries.map(([key, label]) => {
+          const count = products.filter((p) => p.data.category === key).length;
+          const meta = departmentMeta[key];
+          return (
+            <a
+              href={`/catalog?category=${key}`}
+              class="group flex items-center gap-4 rounded-xl border border-sand-200 bg-white p-5 transition-all hover:border-emerald-700 hover:shadow-md"
+            >
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sand-100 text-pilar-ink transition-colors group-hover:bg-emerald-700 group-hover:text-white">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                  <path stroke-linecap="round" stroke-linejoin="round" d={meta.iconPath} />
+                </svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-semibold text-pilar-ink group-hover:text-emerald-800">
+                    {label}
+                  </h3>
+                  <span class="rounded-full bg-sand-100 px-2 py-0.5 text-[11px] font-semibold text-stone-700">
+                    {count} Produk
+                  </span>
+                </div>
+                <p class="mt-0.5 truncate text-xs text-pilar-muted">{meta.subtitle}</p>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- Featured Building Materials Catalog Grid -->
+  <section class="border-y border-sand-200 bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-emerald-700">
+            Produk Terlaris Proyek
+          </p>
+          <h2 class="mt-1 font-serif text-3xl font-bold text-pilar-ink">
+            Paling Banyak Dipesan Kontraktor &amp; Developer
+          </h2>
+        </div>
+        <a href="/catalog" class="text-sm font-semibold text-emerald-800 hover:underline">
+          Cari &amp; filter semua produk &rarr;
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {featuredProducts.map((product) => <ProductCard product={product} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop the Project Showcase -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-amber-700">
+          Lihat Hasil Jadi
+        </p>
+        <h2 class="mt-1 font-serif text-3xl font-bold text-pilar-ink">
+          Terpasang di Villa &amp; Proyek Nyata
+        </h2>
+      </div>
+      <a href="/proyek" class="text-sm font-semibold text-emerald-800 hover:underline">
+        Semua proyek terpasang &rarr;
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+      {
+        projects.map((project) => (
+          <a
+            href={`/proyek/${project.data.slug}`}
+            class="group overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm transition-all hover:shadow-md"
+          >
+            <div class="aspect-[16/10] overflow-hidden bg-sand-100">
+              <Image
+                src={project.data.heroImage}
+                alt={project.data.title}
+                width={800}
+                height={500}
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-pilar-muted">
+                <span>{project.data.location}</span>
+                <span>&middot;</span>
+                <span>{project.data.year}</span>
+                <span>&middot;</span>
+                <span class="font-semibold text-emerald-800">
+                  Pesan {project.data.usedMaterialSkus.length} Materialnya &rarr;
+                </span>
+              </div>
+              <h3 class="mt-2 font-serif text-2xl font-bold text-pilar-ink group-hover:text-emerald-800 transition-colors">
+                {project.data.title}
+              </h3>
+              <p class="mt-2 line-clamp-2 text-sm text-stone-600">
+                {project.data.description}
+              </p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</MainLayout>

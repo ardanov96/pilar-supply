@@ -1,0 +1,19 @@
+{
+  "id": "prj-004",
+  "title": "The Omma Day Club",
+  "slug": "the-omma-day-club",
+  "location": "Tegenungan, Gianyar, Bali",
+  "year": "2019",
+  "architect": "Studio 3 Bali",
+  "contractor": "CV. Tika Jaya Konstruksi",
+  "heroImage": "../../assets/images/projects/omma-day-club.png",
+  "galleryImages": [
+    "../../assets/images/projects/omma-day-club.png"
+  ],
+  "usedMaterialSkus": [
+    "PS-FL-TRV-01",
+    "PS-ST-WPM-04",
+    "PS-HW-PVT-06"
+  ],
+  "description": "Konstruksi destinasi hospitality & dayclub bertingkat menghadap air terjun Tegenungan dengan area pool deck anti-slip dan proteksi waterproofing struktur."
+}

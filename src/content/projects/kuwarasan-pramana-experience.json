@@ -1,0 +1,20 @@
+{
+  "id": "prj-003",
+  "title": "Kuwarasan A Pramana Experience",
+  "slug": "kuwarasan-a-pramana-experience",
+  "location": "Ubud, Gianyar, Bali",
+  "year": "2019",
+  "architect": "Studio 3 Bali",
+  "contractor": "CV. Tika Jaya Konstruksi",
+  "heroImage": "../../assets/images/projects/kuwarasan-pramana.png",
+  "galleryImages": [
+    "../../assets/images/projects/kuwarasan-pramana.png"
+  ],
+  "usedMaterialSkus": [
+    "PS-SN-TER-02",
+    "PS-FN-LMW-03",
+    "PS-LT-RDL-05",
+    "PS-HW-PVT-06"
+  ],
+  "description": "Pembangunan kompleks resort & spa di Ubud mencakup pekerjaan struktur, arsitektur villa, sanitair terrazzo, pencahayaan hangat, serta hardware pintu solid."
+}

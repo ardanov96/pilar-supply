@@ -4,7 +4,10 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import ProductCard from '../../components/catalog/ProductCard.astro';
 import { CATEGORY_LABELS, STOCK_STATUS_META } from '../../lib/constants';
 
-const products = await getCollection('products');
+const allProducts = await getCollection('products');
+const projects = await getCollection('projects');
+const usedSkus = new Set(projects.flatMap((p) => p.data.usedMaterialSkus));
+const products = allProducts.filter((product) => usedSkus.has(product.data.sku));
 const categories = Object.entries(CATEGORY_LABELS);
 const stockStatuses = Object.entries(STOCK_STATUS_META);
 ---
@@ -24,8 +27,11 @@ const stockStatuses = Object.entries(STOCK_STATUS_META);
             Daftar Material Bangunan
           </h1>
           <p class="mt-2 max-w-2xl text-sm text-stone-600 sm:text-base">
-            Pilih kategori atau cari nama barang yang Anda butuhkan. Klik tombol WhatsApp pada
-            produk untuk cek stok gudang Bali dan dapatkan harga kontraktor.
+            Seluruh material di katalog ini adalah produk yang terbukti dipakai langsung pada
+            proyek resort, hotel, dan villa di{' '}
+            <a href="https://tikajaya.com/portofolio" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-800 underline">
+              portofolio Tika Jaya
+            </a>. Klik WhatsApp untuk cek stok gudang Bali &amp; harga kontraktor.
           </p>
         </div>
         <a

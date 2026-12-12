@@ -6,11 +6,14 @@ import CoBrandingBadge from '../components/common/CoBrandingBadge.astro';
 import ProductCard from '../components/catalog/ProductCard.astro';
 import { CATEGORY_LABELS, STOCK_STATUS_META } from '../lib/constants';
 
-const products = await getCollection('products');
+const allProducts = await getCollection('products');
 const projects = await getCollection('projects');
+const usedSkus = new Set(projects.flatMap((p) => p.data.usedMaterialSkus));
+const products = allProducts.filter((product) => usedSkus.has(product.data.sku));
 
 const featuredProducts = products.slice(0, 6);
 const heroPreviewProducts = products.slice(0, 3);
+const showcaseProjects = projects.slice(0, 4);
 
 const departmentMeta: Record<string, { subtitle: string; iconPath: string }> = {
   flooring: {
@@ -285,7 +288,7 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
 
     <div class="mt-8 grid gap-6 lg:grid-cols-2">
       {
-        projects.map((project) => (
+        showcaseProjects.map((project) => (
           <a
             href={`/proyek/${project.data.slug}`}
             class="group overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm transition-all hover:shadow-md"

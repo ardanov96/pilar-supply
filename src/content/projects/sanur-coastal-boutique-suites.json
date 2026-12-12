@@ -1,0 +1,20 @@
+{
+  "id": "prj-007",
+  "title": "Sanur Coastal Boutique Suites",
+  "slug": "sanur-coastal-boutique-suites",
+  "location": "Sanur, Denpasar, Bali",
+  "year": "2024",
+  "architect": "Studio 3 Bali",
+  "contractor": "CV. Tika Jaya Konstruksi",
+  "heroImage": "../../assets/images/projects/kuwarasan-pramana.png",
+  "galleryImages": [
+    "../../assets/images/projects/kuwarasan-pramana.png"
+  ],
+  "usedMaterialSkus": [
+    "PS-FL-TRV-01",
+    "PS-ST-ADH-10",
+    "PS-HW-PVT-06",
+    "PS-HW-SLD-12"
+  ],
+  "description": "Suite hotel butik tepi pantai Sanur yang mengutamakan hardware tahan karat udara laut, perekat slab besar heavy-duty, dan lantai travertine anti-slip."
+}

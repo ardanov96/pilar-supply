@@ -1,0 +1,20 @@
+{
+  "id": "prj-006",
+  "title": "Villa Seraya Sidemen",
+  "slug": "villa-seraya-sidemen",
+  "location": "Sidemen, Karangasem, Bali",
+  "year": "2023",
+  "architect": "Studio 3 Bali",
+  "contractor": "CV. Tika Jaya Konstruksi",
+  "heroImage": "../../assets/images/projects/kayon-resort-ubud.png",
+  "galleryImages": [
+    "../../assets/images/projects/kayon-resort-ubud.png"
+  ],
+  "usedMaterialSkus": [
+    "PS-FL-SGB-07",
+    "PS-FN-TWL-09",
+    "PS-SN-BTB-08",
+    "PS-LT-BLD-11"
+  ],
+  "description": "Villa privat dengan pemandangan sawah Sidemen menggunakan kolam batu hijau Sukabumi, kisi kayu jati kiln-dried, dan bathtub batu cor solid."
+}

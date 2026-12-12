@@ -1,0 +1,22 @@
+{
+  "id": "mat-009",
+  "name": "Teak Wood Louver Cladding Kiln-Dried",
+  "slug": "teak-wood-louver-cladding-kiln-dried",
+  "category": "finishing",
+  "brand": "Karya Jati Bali",
+  "sku": "PS-FN-TWL-09",
+  "shortDescription": "Kisi-kisi & cladding kayu jati oven grade A tahan rayap dan cuaca panas tropis.",
+  "fullDescription": "Ideal untuk fasad villa, plafon semi-outdoor, dan partisi tropis. Sudah melalui proses pengeringan kiln-dried sehingga minim muai-susut di musim hujan maupun kemarau.",
+  "specifications": {
+    "Profil": "40 x 60 mm (Panjang 240 cm)",
+    "Kadar Air": "12 – 14% (Kiln-Dried)",
+    "Grade": "Jati Grade A Export",
+    "Coating": "Opsional Exterior UV Oil",
+    "Aplikasi": "Fasad, Plafon, Kisi Sun-Shading"
+  },
+  "featuredImage": "../../assets/images/materials/limewash-sand.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "btg"
+}

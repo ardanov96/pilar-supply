@@ -11,9 +11,9 @@ const projects = await getCollection('projects');
 const usedSkus = new Set(projects.flatMap((p) => p.data.usedMaterialSkus));
 const products = allProducts.filter((product) => usedSkus.has(product.data.sku));
 
-const featuredProducts = products.slice(0, 6);
+const featuredProducts = products.slice(0, 3);
 const heroPreviewProducts = products.slice(0, 3);
-const showcaseProjects = projects.slice(0, 4);
+const showcaseProjects = projects.slice(0, 2);
 
 const departmentMeta: Record<string, { subtitle: string; iconPath: string }> = {
   flooring: {
@@ -267,6 +267,16 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
       <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {featuredProducts.map((product) => <ProductCard product={product} />)}
       </div>
+
+      <div class="mt-10 text-center">
+        <a
+          href="/catalog"
+          class="inline-flex items-center justify-center gap-2 rounded-lg border border-pilar-ink bg-pilar-ink px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800 hover:border-emerald-800"
+        >
+          <span>Lihat Semua {products.length} Produk</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -322,6 +332,16 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
           </a>
         ))
       }
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href="/proyek"
+        class="inline-flex items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-7 py-3.5 text-sm font-semibold text-pilar-ink shadow-sm transition-colors hover:border-emerald-700 hover:text-emerald-800"
+      >
+        <span>Lihat Semua {projects.length} Proyek Terpasang</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
     </div>
   </section>
 </MainLayout>

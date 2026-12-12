@@ -1,0 +1,22 @@
+{
+  "id": "mat-012",
+  "name": "Brushed Bronze Sliding Door Track System",
+  "slug": "brushed-bronze-sliding-door-track-system",
+  "category": "hardware",
+  "brand": "BesiArsitek",
+  "sku": "PS-HW-SLD-12",
+  "shortDescription": "Rel pintu geser heavy-duty soft-close untuk pintu kayu solid dan kaca kamar mandi villa.",
+  "fullDescription": "Sistem roda bearing senyap berkapasitas hingga 120 kg dengan finishing brushed bronze PVD yang tahan gores dan kelembaban area kamar mandi tropis.",
+  "specifications": {
+    "Panjang Rel": "200 cm / 240 cm",
+    "Kapasitas Beban": "Maks. 120 kg / daun pintu",
+    "Finishing": "Brushed Bronze PVD",
+    "Fitur": "Dual Soft-Close & Anti-Jump",
+    "Aplikasi": "Pintu Kamar Tidur & Kamar Mandi Villa"
+  },
+  "featuredImage": "../../assets/images/materials/pivot-hinge-316.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "project_only",
+  "unit": "set"
+}

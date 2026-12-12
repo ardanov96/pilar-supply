@@ -1,0 +1,22 @@
+{
+  "id": "mat-010",
+  "name": "Polymer Tile Adhesive Heavy-Duty C2TE",
+  "slug": "polymer-tile-adhesive-heavy-duty-c2te",
+  "category": "structural",
+  "brand": "TikaShield Pro",
+  "sku": "PS-ST-ADH-10",
+  "shortDescription": "Perekat keramik, granit slab besar, dan batu alam kolam renang daya rekat ekstra kuat.",
+  "fullDescription": "Diformulasikan khusus untuk pemasangan slab 60x120 cm ke atas dan batu alam terendam air agar tidak mudah kopong atau terlepas di area basah.",
+  "specifications": {
+    "Kemasan": "Zak 25 kg",
+    "Kelas": "EN 12004 C2TE (Extended Open Time)",
+    "Daya Sebar": "4 – 5 m2 / zak",
+    "Ketebalan Aplikasi": "3 – 10 mm",
+    "Aplikasi": "Slab Besar, Kolam Renang, Fasad Batu"
+  },
+  "featuredImage": "../../assets/images/materials/waterproofing-2k.jpg",
+  "isArchitectApproved": false,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "zak"
+}

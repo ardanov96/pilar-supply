@@ -1,0 +1,22 @@
+{
+  "id": "mat-011",
+  "name": "Bollard Pathway Garden Light IP66",
+  "slug": "bollard-pathway-garden-light-ip66",
+  "category": "lighting",
+  "brand": "LumenTropik",
+  "sku": "PS-LT-BLD-11",
+  "shortDescription": "Lampu taman jalur jalan setapak villa bodi aluminium anti-karat proteksi IP66.",
+  "fullDescription": "Memberikan pencahayaan hangat terarah (3000K) untuk jalan setapak resort dan area lanskap tanpa menyilaukan mata tamu di malam hari.",
+  "specifications": {
+    "Tinggi": "600 mm (Diameter 100 mm)",
+    "Daya": "8 Watt LED (3000K Warm White)",
+    "Proteksi": "IP66 Tahan Hujan & Udara Laut",
+    "Material": "Die-Cast Aluminium Powder Coat",
+    "Warna Bodi": "Charcoal / Matte Black"
+  },
+  "featuredImage": "../../assets/images/materials/architectural-downlight.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "unit"
+}

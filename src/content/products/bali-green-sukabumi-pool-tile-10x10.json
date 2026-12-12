@@ -1,0 +1,22 @@
+{
+  "id": "mat-007",
+  "name": "Bali Green Sukabumi Pool Tile 10x10",
+  "slug": "bali-green-sukabumi-pool-tile-10x10",
+  "category": "flooring",
+  "brand": "Pilar Select",
+  "sku": "PS-FL-SGB-07",
+  "shortDescription": "Batu alam hijau Sukabumi potongan presisi khusus kolam renang infinity villa & resort.",
+  "fullDescription": "Pilihan standar resort berbintang di Ubud dan Canggu. Menghasilkan warna air kolam hijau zamrud alami, tidak licin, dan mengandung mineral zeolite penjernih air.",
+  "specifications": {
+    "Ukuran": "10 x 10 cm (Tebal 10 mm)",
+    "Surface Finish": "Sawn Cut Anti-Slip",
+    "Daya Serap Air": "< 1%",
+    "Isi per Box": "1 m2 (100 pcs)",
+    "Aplikasi": "Dinding & Lantai Kolam Renang"
+  },
+  "featuredImage": "../../assets/images/materials/travertine-beige-detail.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "m2"
+}

@@ -20,13 +20,38 @@ const usedProducts = allProducts.filter((product) =>
 );
 
 const projectPackageWaUrl = buildWhatsAppGeneralUrl(
-  `Halo Pilar Supply, saya tertarik dengan paket material yang dipakai di proyek ${project.data.title} (${project.data.usedMaterialSkus.join(', ')}). Mohon info harga dan stoknya.`
+  `Halo Karya Rahayu, saya tertarik dengan paket material yang dipakai di proyek ${project.data.title} (${project.data.usedMaterialSkus.join(', ')}). Mohon info harga dan stoknya.`
 );
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://material.tikajaya.com';
+const projectSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.data.title,
+  description: project.data.description,
+  image: new URL(project.data.heroImage.src, siteOrigin).toString(),
+  locationCreated: {
+    '@type': 'Place',
+    name: project.data.location,
+  },
+  creator: {
+    '@type': 'Organization',
+    name: project.data.architect,
+  },
+  provider: {
+    '@type': 'Organization',
+    name: project.data.contractor,
+    url: 'https://tikajaya.com',
+  },
+};
 ---
 
 <MainLayout
-  title={`${project.data.title} — Proyek Terpasang | Pilar Supply`}
-  description={project.data.description}
+  title={`${project.data.title} — Proyek Tika Jaya | Karya Rahayu`}
+  description={`${project.data.description} Referensi material proyek Tika Jaya di ${project.data.location}.`}
+  keywords={`${project.data.title}, tika jaya, tika jaya konstruksi, ${project.data.location}, material villa bali, karya rahayu`}
+  ogImage={project.data.heroImage.src}
+  jsonLd={projectSchema}
 >
   <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-xs text-pilar-muted">

@@ -26,6 +26,7 @@ export async function getStaticPaths() {
 const { product, relatedProjects } = Astro.props;
 const {
   name,
+  slug,
   category,
   brand,
   sku,
@@ -45,11 +46,46 @@ const stockMeta = STOCK_STATUS_META[stockStatus];
 const categoryLabel = CATEGORY_LABELS[category];
 const specEntries = Object.entries(specifications);
 const requestSpecUrl = buildWhatsAppGeneralUrl(
-  `Halo Pilar Supply, mohon kirimkan PDF Technical Spec Sheet untuk ${name} (SKU: ${sku}).`
+  `Halo Karya Rahayu, mohon kirimkan PDF Technical Spec Sheet untuk ${name} (SKU: ${sku}).`
 );
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://material.tikajaya.com';
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name,
+  sku,
+  brand: {
+    '@type': 'Brand',
+    name: brand,
+  },
+  category: categoryLabel,
+  description: fullDescription,
+  image: new URL(featuredImage.src, siteOrigin).toString(),
+  url: `${siteOrigin}/catalog/${slug}`,
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'IDR',
+    availability:
+      stockStatus === 'in_stock'
+        ? 'https://schema.org/InStock'
+        : 'https://schema.org/PreOrder',
+    seller: {
+      '@type': 'Organization',
+      name: 'Karya Rahayu — Tika Jaya Group',
+      url: siteOrigin,
+    },
+  },
+};
 ---
 
-<MainLayout title={`${name} (${sku}) — Pilar Supply`} description={shortDescription}>
+<MainLayout
+  title={`${name} (${sku}) — Karya Rahayu | Tika Jaya Material Bali`}
+  description={`${shortDescription} Tersedia di Karya Rahayu (Tika Jaya Group), gudang Seminyak Bali.`}
+  keywords={`${name}, ${sku}, ${brand}, ${categoryLabel}, tika jaya material, karya rahayu bali, material villa bali`}
+  ogImage={featuredImage.src}
+  jsonLd={productSchema}
+>
   <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-xs text-pilar-muted">
       <a href="/" class="hover:text-pilar-ink">Beranda</a>

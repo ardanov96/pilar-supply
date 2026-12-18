@@ -6,14 +6,80 @@ import { SITE_CONFIG } from '../lib/constants';
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
-  title = `${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`,
-  description = 'Toko Material & Bahan Bangunan untuk kontraktor, arsitek, dan developer villa/resort di Bali & Nusantara.',
+  title = `${SITE_CONFIG.brandName} — Toko Material & Bahan Bangunan Bali | Tika Jaya Group`,
+  description = 'Karya Rahayu (Tika Jaya Group) — Toko material & supplier bahan bangunan proyek villa, resort, dan hotel di Bali. Batu alam, sanitair terrazzo, waterproofing, lampu IP65, hingga hardware SS316.',
+  keywords = 'tika jaya, tika jaya material, tika jaya konstruksi, karya rahayu bali, toko bahan bangunan bali, supplier material villa bali, material resort bali, batu travertine bali, batu sukabumi bali, material.tikajaya.com',
+  ogImage = '/favicon.svg',
+  jsonLd,
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://material.tikajaya.com');
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://material.tikajaya.com';
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
+const resolvedOgImage = new URL(ogImage, siteOrigin).toString();
+
+const defaultStoreSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HardwareStore',
+  name: 'Karya Rahayu — Toko Material & Bahan Bangunan (Tika Jaya Group)',
+  alternateName: [
+    'Tika Jaya Material',
+    'Tika Jaya Supply',
+    'Karya Rahayu Bali',
+    'CV. Tika Jaya Konstruksi',
+  ],
+  url: siteOrigin,
+  logo: `${siteOrigin}/favicon.svg`,
+  image: resolvedOgImage,
+  telephone: '+6285645454897',
+  email: SITE_CONFIG.contactEmail,
+  priceRange: 'Harga Grosir & Kontraktor',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Jl. Sunset Road No. 88, Seminyak',
+    addressLocality: 'Badung',
+    addressRegion: 'Bali',
+    postalCode: '80361',
+    addressCountry: 'ID',
+  },
+  areaServed: [
+    'Denpasar',
+    'Badung',
+    'Seminyak',
+    'Canggu',
+    'Uluwatu',
+    'Gianyar',
+    'Ubud',
+    'Tabanan',
+    'Karangasem',
+    'Bali',
+  ],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '08:30',
+      closes: '17:30',
+    },
+  ],
+  parentOrganization: {
+    '@type': 'Organization',
+    name: 'CV. Tika Jaya Konstruksi (Tika Jaya Group)',
+    url: 'https://tikajaya.com',
+  },
+  sameAs: ['https://tikajaya.com', 'https://studio3bali.com', 'https://sewaexca.com'],
+};
+
+const schemas = jsonLd
+  ? Array.isArray(jsonLd)
+    ? [defaultStoreSchema, ...jsonLd]
+    : [defaultStoreSchema, jsonLd]
+  : [defaultStoreSchema];
 ---
 
 <!doctype html>
@@ -22,13 +88,40 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://material
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl.toString()} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Karya Rahayu — Tika Jaya Group" />
+    <meta name="geo.region" content="ID-BA" />
+    <meta name="geo.placename" content="Badung, Bali" />
+    <meta name="theme-color" content="#232B21" />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Karya Rahayu — Tika Jaya Material Bali" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl.toString()} />
+    <meta property="og:image" content={resolvedOgImage} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    {
+      schemas.map((schema) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -36,7 +129,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://material
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen flex flex-col bg-sand-50 text-pilar-ink font-sans antialiased selection:bg-emerald-800 selection:text-white">
+  <body class="min-h-screen flex flex-col bg-sand-50 text-pilar-ink font-sans antialiased selection:bg-[#E5C24A] selection:text-[#1A2118]">
     <Header />
     <main class="flex-1">
       <slot />

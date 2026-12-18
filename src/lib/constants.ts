@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   tagline: 'Supplier Material Villa & Proyek Bali',
   domain: 'pilarsupply.com',
   whatsappNumber:
-    import.meta.env.PUBLIC_WHATSAPP_NUMBER || '6281100000000',
+    import.meta.env.PUBLIC_WHATSAPP_NUMBER || '6285645454897',
   contactEmail:
     import.meta.env.PUBLIC_CONTACT_EMAIL || 'procurement@pilarsupply.com',
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',

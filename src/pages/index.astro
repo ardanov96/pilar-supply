@@ -2,9 +2,8 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import MainLayout from '../layouts/MainLayout.astro';
-import CoBrandingBadge from '../components/common/CoBrandingBadge.astro';
 import ProductCard from '../components/catalog/ProductCard.astro';
-import { CATEGORY_LABELS, STOCK_STATUS_META } from '../lib/constants';
+import { CATEGORY_LABELS } from '../lib/constants';
 
 const allProducts = await getCollection('products');
 const projects = await getCollection('projects');
@@ -12,7 +11,6 @@ const usedSkus = new Set(projects.flatMap((p) => p.data.usedMaterialSkus));
 const products = allProducts.filter((product) => usedSkus.has(product.data.sku));
 
 const featuredProducts = products.slice(0, 3);
-const heroPreviewProducts = products.slice(0, 3);
 const showcaseProjects = projects.slice(0, 2);
 
 const departmentMeta: Record<string, { subtitle: string; iconPath: string }> = {
@@ -46,112 +44,32 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
 ---
 
 <MainLayout>
-  <!-- Storefront Split Hero -->
-  <section class="border-b border-sand-200 bg-gradient-to-br from-sand-100 via-sand-50 to-white">
-    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
-        <div class="space-y-6 lg:col-span-7">
-          <CoBrandingBadge />
+  <!-- Simplified Storefront Hero -->
+  <section class="border-b border-sand-200 bg-gradient-to-b from-sand-100 to-sand-50">
+    <div class="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 lg:px-8 lg:py-24">
+      <h1 class="font-serif text-4xl font-bold tracking-tight text-pilar-ink sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+        Material Bangunan Villa &amp; Proyek Bali — Stok Ready, Harga Kontraktor.
+      </h1>
 
-          <h1 class="font-serif text-4xl font-bold tracking-tight text-pilar-ink sm:text-5xl lg:text-[3.3rem] lg:leading-[1.08]">
-            Material Bangunan Villa &amp; Proyek Bali — Stok Ready, Harga Kontraktor.
-          </h1>
-
-          <p class="max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg">
-            Beli langsung dari supplier proyek: batu alam, sanitair terrazzo, waterproofing
-            kolam, hingga engsel anti-karat SS316. Semua stok teruji di proyek nyata
-            <strong>Tika Jaya Group</strong> &amp; standar desain <strong>Studio 3 Bali</strong>.
-          </p>
-
-          <div class="flex flex-wrap gap-3 pt-1">
-            <a
-              href="/catalog"
-              class="inline-flex items-center justify-center rounded-lg bg-pilar-ink px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
-            >
-              Lihat Semua Produk
-            </a>
-            <a
-              href="/kirim-boq"
-              class="inline-flex items-center justify-center rounded-lg bg-emerald-700 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
-            >
-              Kirim RAB, Minta Harga Grosir
-            </a>
-            <a
-              href="/minta-sampel"
-              class="inline-flex items-center justify-center rounded-lg border border-stone-300 bg-white px-5 py-3.5 text-sm font-semibold text-pilar-ink transition-colors hover:bg-sand-100"
-            >
-              Pesan Sample Box Gratis
-            </a>
-          </div>
-        </div>
-
-        <!-- Right Storefront Spec Board -->
-        <div class="lg:col-span-5">
-          <div class="rounded-2xl border border-sand-200 bg-white p-5 shadow-md">
-            <div class="flex items-center justify-between border-b border-sand-200 pb-3">
-              <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
-                  Gudang Seminyak, Bali
-                </p>
-                <p class="text-sm font-semibold text-pilar-ink">Stok Siap Kirim Hari Ini</p>
-              </div>
-              <a href="/catalog" class="text-xs font-semibold text-emerald-800 hover:underline">
-                Semua Produk &rarr;
-              </a>
-            </div>
-
-            <div class="mt-4 space-y-3">
-              {
-                heroPreviewProducts.map((item) => {
-                  const stock = STOCK_STATUS_META[item.data.stockStatus];
-                  return (
-                    <a
-                      href={`/catalog/${item.data.slug}`}
-                      class="flex items-center gap-3.5 rounded-xl border border-sand-100 bg-sand-50/70 p-2.5 transition-colors hover:border-emerald-700 hover:bg-white"
-                    >
-                      <Image
-                        src={item.data.featuredImage}
-                        alt={item.data.name}
-                        width={160}
-                        height={120}
-                        class="h-14 w-16 shrink-0 rounded-lg object-cover border border-sand-200"
-                      />
-                      <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-pilar-ink">
-                          {item.data.name}
-                        </p>
-                        <p class="mt-0.5 font-mono text-[11px] text-pilar-muted">
-                          {item.data.sku} &middot; Jual per {item.data.unit}
-                        </p>
-                      </div>
-                      <span
-                        class:list={[
-                          'shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold',
-                          stock.badgeClass,
-                        ]}
-                      >
-                        {stock.label}
-                      </span>
-                    </a>
-                  );
-                })
-              }
-            </div>
-
-            <div class="mt-4 rounded-xl bg-pilar-ink p-3.5 text-white flex items-center justify-between gap-3">
-              <div class="text-xs">
-                <p class="font-semibold">Punya daftar belanja proyek (RAB)?</p>
-                <p class="text-stone-400">Kirim file PDF/Excel, penawaran keluar dalam 24 jam.</p>
-              </div>
-              <a
-                href="/kirim-boq"
-                class="shrink-0 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
-              >
-                Kirim RAB
-              </a>
-            </div>
-          </div>
-        </div>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/catalog"
+          class="inline-flex items-center justify-center rounded-lg bg-pilar-ink px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
+        >
+          Lihat Semua Produk
+        </a>
+        <a
+          href="/kirim-boq"
+          class="inline-flex items-center justify-center rounded-lg bg-emerald-700 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
+        >
+          Kirim RAB, Minta Harga Grosir
+        </a>
+        <a
+          href="/minta-sampel"
+          class="inline-flex items-center justify-center rounded-lg border border-stone-300 bg-white px-5 py-3.5 text-sm font-semibold text-pilar-ink transition-colors hover:bg-sand-100"
+        >
+          Pesan Sample Box Gratis
+        </a>
       </div>
     </div>
   </section>

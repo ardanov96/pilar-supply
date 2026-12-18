@@ -16,7 +16,7 @@ export function buildWhatsAppQuoteUrl({
   location,
 }: WhatsAppQuoteParams): string {
   const lines = [
-    'Halo Pilar Supply, saya mau cek stok dan minta harga proyek untuk:',
+    'Halo Karya Rahayu, saya mau cek stok dan minta harga proyek untuk:',
     `- Produk: ${productName}`,
     `- SKU: ${sku}`,
   ];

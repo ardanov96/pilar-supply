@@ -124,52 +124,45 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
     </div>
   </section>
 
-  <!-- Department / Category Shelf -->
-  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-emerald-700">
-          Belanja per Kategori
-        </p>
-        <h2 class="mt-1 font-serif text-3xl font-bold text-pilar-ink">
-          Cari Material Sesuai Kebutuhan Proyek
-        </h2>
-      </div>
-      <a href="/catalog" class="text-sm font-semibold text-emerald-800 hover:underline">
-        Lihat semua {products.length} produk &rarr;
-      </a>
-    </div>
+  <!-- Compact Category Icon Strip with Tooltips -->
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-pilar-muted">
+        Kategori Material
+      </h2>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        categoryEntries.map(([key, label]) => {
-          const count = products.filter((p) => p.data.category === key).length;
-          const meta = departmentMeta[key];
-          return (
-            <a
-              href={`/catalog?category=${key}`}
-              class="group flex items-center gap-4 rounded-xl border border-sand-200 bg-white p-5 transition-all hover:border-emerald-700 hover:shadow-md"
-            >
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sand-100 text-pilar-ink transition-colors group-hover:bg-emerald-700 group-hover:text-white">
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        {
+          categoryEntries.map(([key, label]) => {
+            const count = products.filter((p) => p.data.category === key).length;
+            const meta = departmentMeta[key];
+            return (
+              <a
+                href={`/catalog?category=${key}`}
+                aria-label={`${label} (${count} produk)`}
+                class="group relative flex h-12 w-12 items-center justify-center rounded-xl border border-sand-200 bg-white text-pilar-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-700 hover:bg-emerald-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              >
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d={meta.iconPath} />
                 </svg>
-              </span>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-2">
-                  <h3 class="font-semibold text-pilar-ink group-hover:text-emerald-800">
-                    {label}
-                  </h3>
-                  <span class="rounded-full bg-sand-100 px-2 py-0.5 text-[11px] font-semibold text-stone-700">
-                    {count} Produk
-                  </span>
-                </div>
-                <p class="mt-0.5 truncate text-xs text-pilar-muted">{meta.subtitle}</p>
-              </div>
-            </a>
-          );
-        })
-      }
+
+                <span
+                  role="tooltip"
+                  class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2.5 -translate-x-1/2 whitespace-nowrap rounded-lg bg-pilar-ink px-3 py-1.5 text-center text-xs text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                >
+                  <span class="block font-semibold">{label}</span>
+                  <span class="block text-[10px] text-stone-300">{count} Produk</span>
+                  <span class="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-pilar-ink" aria-hidden="true" />
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+
+      <a href="/catalog" class="text-xs font-semibold text-emerald-800 hover:underline">
+        Semua {products.length} produk &rarr;
+      </a>
     </div>
   </section>
 

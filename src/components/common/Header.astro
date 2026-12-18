@@ -1,5 +1,4 @@
 ---
-import { SITE_CONFIG } from '../../lib/constants';
 import { buildWhatsAppGeneralUrl } from '../../lib/whatsapp';
 
 const currentPath = Astro.url.pathname;
@@ -15,28 +14,6 @@ const waConsultUrl = buildWhatsAppGeneralUrl(
   'Halo Pilar Supply, saya mau cek stok dan minta harga proyek.'
 );
 ---
-
-<!-- Top B2B Store Utility Bar -->
-<div class="bg-pilar-ink text-stone-300 text-[11px] sm:text-xs">
-  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-      <span class="inline-flex items-center gap-1.5">
-        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-        <span>Gudang Bali: <strong>Seminyak, Badung</strong></span>
-      </span>
-      <span class="hidden md:inline text-stone-500">|</span>
-      <span class="hidden md:inline">Buka {SITE_CONFIG.operatingHours}</span>
-    </div>
-    <div class="flex items-center gap-4">
-      <span class="hidden sm:inline text-amber-300 font-medium">
-        Kirim Armada Langsung ke Lokasi Proyek
-      </span>
-      <a href="/kirim-boq" class="font-semibold text-white underline underline-offset-2 hover:text-emerald-300">
-        Minta Harga RAB &rarr;
-      </a>
-    </div>
-  </div>
-</div>
 
 <header class="sticky top-0 z-40 border-b border-sand-200 bg-white/95 backdrop-blur shadow-sm">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">

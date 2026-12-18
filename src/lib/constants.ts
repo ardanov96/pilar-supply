@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
   brandName: 'Pilar Supply',
-  tagline: 'Architect-Curated. Builder-Tested Material Supply.',
+  tagline: 'Supplier Material Villa & Proyek Bali',
   domain: 'pilarsupply.com',
   whatsappNumber:
     import.meta.env.PUBLIC_WHATSAPP_NUMBER || '6281100000000',
@@ -12,12 +12,12 @@ export const SITE_CONFIG = {
 } as const;
 
 export const CATEGORY_LABELS = {
-  flooring: 'Flooring & Stone',
-  sanitary: 'Sanitary & Bath',
-  finishing: 'Wall & Finishing',
-  structural: 'Structural & Waterproofing',
-  lighting: 'Architectural Lighting',
-  hardware: 'Doors & Hardware',
+  flooring: 'Lantai & Batu Alam',
+  sanitary: 'Sanitair & Kamar Mandi',
+  finishing: 'Dinding, Cat & Kayu',
+  structural: 'Waterproofing & Perekat',
+  lighting: 'Lampu & Pencahayaan',
+  hardware: 'Pintu & Hardware',
 } as const;
 
 export type ProductCategory = keyof typeof CATEGORY_LABELS;

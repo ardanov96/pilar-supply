@@ -16,20 +16,20 @@ export function buildWhatsAppQuoteUrl({
   location,
 }: WhatsAppQuoteParams): string {
   const lines = [
-    'Halo Pilar Supply, saya ingin meminta penawaran harga proyek untuk material berikut:',
+    'Halo Pilar Supply, saya mau cek stok dan minta harga proyek untuk:',
     `- Produk: ${productName}`,
     `- SKU: ${sku}`,
   ];
 
   if (quantity && quantity.trim() !== '') {
-    lines.push(`- Estimasi Kebutuhan: ${quantity.trim()} ${unit}`);
+    lines.push(`- Kebutuhan: ${quantity.trim()} ${unit}`);
   }
 
   if (location && location.trim() !== '') {
     lines.push(`- Lokasi Proyek: ${location.trim()}`);
   }
 
-  lines.push('', 'Mohon informasi ketersediaan stok, lead time, dan penawaran B2B. Terima kasih!');
+  lines.push('', 'Mohon info stok terbaru, harga proyek, dan jadwal kirimnya. Terima kasih.');
 
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
 }

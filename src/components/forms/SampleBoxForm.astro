@@ -24,7 +24,7 @@ const { productNames = [] } = Astro.props;
         name="specifierName"
         type="text"
         required
-        placeholder="Contoh: Nadia Pratama"
+        placeholder="Nama lengkap Anda"
         class="mt-1.5 w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700"
       />
     </div>
@@ -130,10 +130,10 @@ const { productNames = [] } = Astro.props;
       const endpoint = form.dataset.endpoint || '';
       const waNumber = form.dataset.waNumber || '6281100000000';
       const formData = new FormData(form);
-      const selectedMaterials = formData.getAll('materials').join(', ') || 'Paket kurasi standar Studio 3 Bali';
+      const selectedMaterials = formData.getAll('materials').join(', ') || 'Paket sampel pilihan gudang Bali';
 
       const summary = [
-        'Halo Pilar Supply, saya ingin memesan Material Sample Box:',
+        'Halo Pilar Supply, saya mau pesan Sample Box gratis:',
         `- Nama: ${formData.get('specifierName')}`,
         `- Studio: ${formData.get('studio')}`,
         `- WhatsApp: ${formData.get('whatsapp')}`,

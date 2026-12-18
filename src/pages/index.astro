@@ -63,11 +63,14 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
     ></div>
 
     <div class="relative z-10 mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 lg:px-8 lg:py-28">
-      <h1 class="font-serif text-4xl font-bold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+      <h1
+        data-hero-title
+        class="font-serif text-4xl font-bold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl lg:leading-[1.08]"
+      >
         Material Bangunan Villa &amp; Proyek Bali — Stok Ready, Harga Kontraktor.
       </h1>
 
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <div data-hero-cta class="mt-8 flex flex-wrap items-center justify-center gap-3">
         <a
           href="/catalog"
           class="inline-flex items-center justify-center rounded-lg bg-[#E5C24A] px-6 py-3.5 text-sm font-bold text-[#1A2118] shadow-sm transition-colors hover:bg-[#d4b038]"
@@ -92,8 +95,8 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
 
   <!-- Contractor & Architect Trust Strip -->
   <section class="border-b border-sand-200 bg-white">
-    <div class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-      <div class="flex items-start gap-3">
+    <div data-trust-strip class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div data-trust-item class="flex items-start gap-3">
         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-800">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5V6.75A1.5 1.5 0 014.5 5.25h9.75a1.5 1.5 0 011.5 1.5v9.75m0-6h3.379a1.5 1.5 0 011.213.618l1.608 2.212a1.5 1.5 0 01.287.882V16.5a1.5 1.5 0 01-1.5 1.5h-1.125m-13.5 0a1.875 1.875 0 103.75 0m10.125 0a1.875 1.875 0 103.75 0" />
@@ -104,7 +107,7 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
           <p class="mt-0.5 text-xs text-stone-600">Armada kami antar langsung ke lokasi proyek.</p>
         </div>
       </div>
-      <div class="flex items-start gap-3">
+      <div data-trust-item class="flex items-start gap-3">
         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-800">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
@@ -115,7 +118,7 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
           <p class="mt-0.5 text-xs text-stone-600">Makin besar order RAB, makin hemat harga satuan.</p>
         </div>
       </div>
-      <div class="flex items-start gap-3">
+      <div data-trust-item class="flex items-start gap-3">
         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-800">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -126,7 +129,7 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
           <p class="mt-0.5 text-xs text-stone-600">Dipakai langsung di proyek Tika Jaya &amp; Studio 3 Bali.</p>
         </div>
       </div>
-      <div class="flex items-start gap-3">
+      <div data-trust-item class="flex items-start gap-3">
         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-800">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
@@ -147,7 +150,7 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
         Kategori Material
       </h2>
 
-      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+      <div data-cat-strip class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
         {
           categoryEntries.map(([key, label]) => {
             const count = products.filter((p) => p.data.category === key).length;
@@ -155,6 +158,7 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
             return (
               <a
                 href={`/catalog?category=${key}`}
+                data-cat-icon
                 aria-label={`${label} (${count} produk)`}
                 class="group relative flex h-12 w-12 items-center justify-center rounded-xl border border-sand-200 bg-white text-pilar-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-700 hover:bg-emerald-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-700"
               >
@@ -199,7 +203,7 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
         </a>
       </div>
 
-      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div data-featured-grid class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {featuredProducts.map((product) => <ProductCard product={product} />)}
       </div>
 
@@ -231,11 +235,12 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
       </a>
     </div>
 
-    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <div data-project-grid class="mt-8 grid gap-6 lg:grid-cols-2">
       {
         showcaseProjects.map((project) => (
           <a
             href={`/proyek/${project.data.slug}`}
+            data-project-card
             class="group overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm transition-all hover:shadow-md"
           >
             <div class="aspect-[16/10] overflow-hidden bg-sand-100">
@@ -280,3 +285,98 @@ const categoryEntries = Object.entries(CATEGORY_LABELS);
     </div>
   </section>
 </MainLayout>
+
+<script>
+  import { animate, inView, stagger } from 'motion';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReducedMotion) {
+    const easeOut: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+    const heroTitle = document.querySelector('[data-hero-title]');
+    const heroCta = document.querySelector('[data-hero-cta]');
+    if (heroTitle) {
+      animate(
+        heroTitle,
+        { opacity: [0, 1], y: [24, 0] },
+        { duration: 0.7, ease: easeOut }
+      );
+    }
+    if (heroCta) {
+      animate(
+        heroCta,
+        { opacity: [0, 1], y: [18, 0] },
+        { duration: 0.65, delay: 0.16, ease: easeOut }
+      );
+    }
+
+    const trustStrip = document.querySelector('[data-trust-strip]');
+    if (trustStrip) {
+      const items = trustStrip.querySelectorAll('[data-trust-item]');
+      items.forEach((el) => ((el as HTMLElement).style.opacity = '0'));
+      inView(
+        trustStrip,
+        () => {
+          animate(
+            items,
+            { opacity: [0, 1], y: [16, 0] },
+            { duration: 0.5, delay: stagger(0.08), ease: easeOut }
+          );
+        },
+        { amount: 0.25 }
+      );
+    }
+
+    const catStrip = document.querySelector('[data-cat-strip]');
+    if (catStrip) {
+      const icons = catStrip.querySelectorAll('[data-cat-icon]');
+      icons.forEach((el) => ((el as HTMLElement).style.opacity = '0'));
+      inView(
+        catStrip,
+        () => {
+          animate(
+            icons,
+            { opacity: [0, 1], scale: [0.88, 1], y: [12, 0] },
+            { duration: 0.45, delay: stagger(0.06), ease: easeOut }
+          );
+        },
+        { amount: 0.3 }
+      );
+    }
+
+    const featuredGrid = document.querySelector('[data-featured-grid]');
+    if (featuredGrid) {
+      const cards = featuredGrid.querySelectorAll('[data-product-card]');
+      cards.forEach((el) => ((el as HTMLElement).style.opacity = '0'));
+      inView(
+        featuredGrid,
+        () => {
+          animate(
+            cards,
+            { opacity: [0, 1], y: [28, 0] },
+            { duration: 0.55, delay: stagger(0.1), ease: easeOut }
+          );
+        },
+        { amount: 0.15 }
+      );
+    }
+
+    const projectGrid = document.querySelector('[data-project-grid]');
+    if (projectGrid) {
+      const projects = projectGrid.querySelectorAll('[data-project-card]');
+      projects.forEach((el) => ((el as HTMLElement).style.opacity = '0'));
+      inView(
+        projectGrid,
+        () => {
+          animate(
+            projects,
+            { opacity: [0, 1], y: [28, 0] },
+            { duration: 0.6, delay: stagger(0.12), ease: easeOut }
+          );
+        },
+        { amount: 0.2 }
+      );
+    }
+  }
+</script>

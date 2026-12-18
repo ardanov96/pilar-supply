@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   brandName: 'Karya Rahayu',
   tagline: 'Toko Material & Bahan Bangunan Bali',
-  domain: 'pilarsupply.com',
+  domain: 'material.tikajaya.com',
   whatsappNumber:
     import.meta.env.PUBLIC_WHATSAPP_NUMBER || '6285645454897',
   whatsappDisplay: '+62 856-4545-4897',

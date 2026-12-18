@@ -1,0 +1,22 @@
+{
+  "id": "mat-023",
+  "name": "Marine-Grade SS316 Mortise Lockset & Handle",
+  "slug": "marine-grade-ss316-mortise-lockset-handle",
+  "category": "hardware",
+  "brand": "BesiArsitek",
+  "sku": "PS-HW-LCK-23",
+  "shortDescription": "Set handle dan body kunci tanam stainless steel SS316 anti-macet untuk pintu villa.",
+  "fullDescription": "Dirancang tahan terhadap kelembaban pantai Bali yang sering membuat kunci biasa berkarat dan macet. Silinder kuningan 5-pin dengan anak kunci komputer.",
+  "specifications": {
+    "Material": "Solid Stainless Steel 316",
+    "Finishing": "Matte Black / Satin Stainless",
+    "Backset": "60 mm Heavy-Duty Latch",
+    "Ketebalan Pintu": "38 – 55 mm",
+    "Aplikasi": "Pintu Kamar Suite & Pintu Utama Villa"
+  },
+  "featuredImage": "../../assets/images/materials/pivot-hinge-316.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "set"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "mat-018",
+  "name": "Natural Paras Kerobokan Relief Wall Stone",
+  "slug": "natural-paras-kerobokan-relief-wall-stone",
+  "category": "finishing",
+  "brand": "Karya Batu Bali",
+  "sku": "PS-FN-PKR-18",
+  "shortDescription": "Batu tempel paras Kerobokan alur garis CNC presisi untuk dinding aksen villa & lobi.",
+  "fullDescription": "Batu paras vulkanik khas Bali yang dipotong presisi dengan motif garis arsitektural. Mudah dipasang dengan semen perekat batu alam dan cocok untuk dinding fitur outdoor maupun indoor.",
+  "specifications": {
+    "Ukuran Modul": "20 x 40 cm (Tebal 20 mm)",
+    "Motif": "Linear Fluted / Alur Garis",
+    "Warna": "Abu-Abu Vulkanik Alami",
+    "Finishing": "Uncoated / Opsional Water Repellent",
+    "Aplikasi": "Dinding Fasad, Lobi, Area Kolam"
+  },
+  "featuredImage": "../../assets/images/materials/limewash-sand.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "project_only",
+  "unit": "m2"
+}

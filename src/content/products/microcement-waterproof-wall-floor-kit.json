@@ -1,0 +1,22 @@
+{
+  "id": "mat-017",
+  "name": "Microcement Waterproof Wall & Floor Kit",
+  "slug": "microcement-waterproof-wall-floor-kit",
+  "category": "finishing",
+  "brand": "Kapur Nusantara",
+  "sku": "PS-FN-MIC-17",
+  "shortDescription": "Paket pelapis microcement tanpa nat untuk dinding kamar mandi, lantai, dan meja wastafel.",
+  "fullDescription": "Menghasilkan permukaan seamless ala beton ekspos halus yang kedap air dan tahan retak rambut. Sudah satu paket primer, basecoat, topcoat warna, dan PU sealer.",
+  "specifications": {
+    "Kemasan": "Set Lengkap 20 kg",
+    "Daya Sebar": "10 – 12 m2 / set",
+    "Ketebalan": "2 – 3 mm Seamless",
+    "Proteksi": "PU Matte Sealer Anti-Noda",
+    "Aplikasi": "Kamar Mandi, Dinding, Countertop"
+  },
+  "featuredImage": "../../assets/images/materials/limewash-sand.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "set"
+}

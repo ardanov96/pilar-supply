@@ -1,0 +1,22 @@
+{
+  "id": "mat-022",
+  "name": "Wall Washer Exterior Facade LED IP65",
+  "slug": "wall-washer-exterior-facade-led-ip65",
+  "category": "lighting",
+  "brand": "LumenTropik",
+  "sku": "PS-LT-WWS-22",
+  "shortDescription": "Lampu sorot linear fasad untuk menonjolkan tekstur batu paras dan dinding limewash malam hari.",
+  "fullDescription": "Memberikan sapuan cahaya merata sepanjang dinding eksterior tanpa hotspot. Dilengkapi lensa optik sudut sempit dan housing anti-korosi udara pantai.",
+  "specifications": {
+    "Panjang Unit": "1000 mm (24 Watt)",
+    "Sudut Sorot": "15° x 45° Elliptical Beam",
+    "Color Temp": "2700K Warm Architectural",
+    "Proteksi": "IP65 Outdoor Waterproof",
+    "Aplikasi": "Fasad Batu Alam, Dinding Taman, Pagar"
+  },
+  "featuredImage": "../../assets/images/materials/architectural-downlight.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "pre_order",
+  "unit": "unit"
+}

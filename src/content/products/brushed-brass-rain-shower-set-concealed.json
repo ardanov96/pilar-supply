@@ -1,0 +1,22 @@
+{
+  "id": "mat-015",
+  "name": "Brushed Brass Rain Shower Set Concealed",
+  "slug": "brushed-brass-rain-shower-set-concealed",
+  "category": "sanitary",
+  "brand": "Nusa Bathware",
+  "sku": "PS-SN-SHW-15",
+  "shortDescription": "Set rain shower tanam kuningan brushed brass PVD tahan korosi air sadah Bali.",
+  "fullDescription": "Menggunakan katup keramik presisi dan bodi kuningan solid berlapis PVD brushed brass yang tidak mudah kusam oleh kandungan kapur air tanah Bali.",
+  "specifications": {
+    "Head Shower": "300 x 300 mm Stainless 304",
+    "Material Mixer": "Solid Brass + Ceramic Cartridge",
+    "Finishing": "Brushed Brass PVD",
+    "Tekanan Kerja": "1.5 – 5 Bar",
+    "Aplikasi": "Kamar Mandi Villa & Suite Hotel"
+  },
+  "featuredImage": "../../assets/images/materials/terrazzo-basin.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "set"
+}

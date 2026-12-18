@@ -1,0 +1,22 @@
+{
+  "id": "mat-021",
+  "name": "Underwater Pool LED Light 18W IP68",
+  "slug": "underwater-pool-led-light-18w-ip68",
+  "category": "lighting",
+  "brand": "LumenTropik",
+  "sku": "PS-LT-UWL-21",
+  "shortDescription": "Lampu kolam renang stainless steel SS316 12V aman terendam permanen (IP68).",
+  "fullDescription": "Bodi tipis surface-mounted dari baja tahan karat SS316 yang tahan air berkaporit maupun kolam garam. Menggunakan voltase rendah 12V AC yang aman untuk tamu resort.",
+  "specifications": {
+    "Daya & Tegangan": "18 Watt / 12V AC Low Voltage",
+    "Warna Cahaya": "3000K Warm White / RGBW Opsional",
+    "Proteksi": "IP68 Full Submersible",
+    "Material Bodi": "Stainless Steel 316",
+    "Aplikasi": "Kolam Renang Villa & Infinity Pool"
+  },
+  "featuredImage": "../../assets/images/materials/architectural-downlight.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "unit"
+}

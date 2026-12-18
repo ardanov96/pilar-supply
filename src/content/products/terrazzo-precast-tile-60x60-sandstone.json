@@ -1,0 +1,22 @@
+{
+  "id": "mat-014",
+  "name": "Terrazzo Precast Tile 60x60 — Sandstone",
+  "slug": "terrazzo-precast-tile-60x60-sandstone",
+  "category": "flooring",
+  "brand": "Pilar Select",
+  "sku": "PS-FL-TER-14",
+  "shortDescription": "Ubin terrazzo cor pabrikan ukuran 60x60 cm dengan agregat marmer lokal siap pasang.",
+  "fullDescription": "Menghadirkan tampilan terrazzo tropis tanpa risiko retak cor di tempat. Sudah melalui proses poles honed dan factory sealing untuk lobi hotel dan ruang tamu villa.",
+  "specifications": {
+    "Ukuran": "60 x 60 cm",
+    "Ketebalan": "16 mm",
+    "Surface Finish": "Honed Matte + Sealer",
+    "Agregat": "Marmer Krem & Batu Koral Lokal",
+    "Aplikasi": "Lobi Hotel, Kamar Villa, Restoran"
+  },
+  "featuredImage": "../../assets/images/materials/travertine-beige-detail.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "pre_order",
+  "unit": "m2"
+}

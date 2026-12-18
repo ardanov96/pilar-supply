@@ -1,0 +1,22 @@
+{
+  "id": "mat-016",
+  "name": "Matte Black Wall-Hung Rimless Toilet",
+  "slug": "matte-black-wall-hung-rimless-toilet",
+  "category": "sanitary",
+  "brand": "Nusa Bathware",
+  "sku": "PS-SN-WCT-16",
+  "shortDescription": "Kloset gantung rimless warna matte black lengkap dengan tangki tanam concealed.",
+  "fullDescription": "Desain bersih menempel dinding sehingga lantai kamar mandi mudah dipel. Sistem bilas rimless hemat air (3/4.5L) dan dudukannya sudah soft-closing.",
+  "specifications": {
+    "Dimensi": "540 x 365 x 350 mm",
+    "Sistem Bilas": "Rimless Dual Flush (3 / 4.5 L)",
+    "Finishing": "Matte Black Ceramic Glaze",
+    "Kelengkapan": "Termasuk Tangki Tanam & Frame",
+    "Aplikasi": "Kamar Mandi Resort & Dayclub"
+  },
+  "featuredImage": "../../assets/images/materials/terrazzo-basin.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "pre_order",
+  "unit": "unit"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "mat-020",
+  "name": "Elastomeric Roof Coating Heat-Reflective",
+  "slug": "elastomeric-roof-coating-heat-reflective",
+  "category": "structural",
+  "brand": "TikaShield Pro",
+  "sku": "PS-ST-ERC-20",
+  "shortDescription": "Pelapis anti-bocor atap dak beton reflektif panas untuk menurunkan suhu ruang villa.",
+  "fullDescription": "Membran cair elastis berbahan akrilik-poliuretan yang tahan sinar UV terik Bali sekaligus membantu meredam panas matahari pada dak beton dan talang air.",
+  "specifications": {
+    "Kemasan": "Pail 20 kg",
+    "Daya Sebar": "20 – 25 m2 / pail (2 lapis)",
+    "Elongasi": "> 300% Tahan Retak Rambut",
+    "Fitur": "UV Resistant & Heat Reflective",
+    "Aplikasi": "Dak Beton, Atap Seng, Talang Air"
+  },
+  "featuredImage": "../../assets/images/materials/waterproofing-2k.jpg",
+  "isArchitectApproved": false,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "pail"
+}

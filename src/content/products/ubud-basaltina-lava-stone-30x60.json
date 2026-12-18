@@ -1,0 +1,22 @@
+{
+  "id": "mat-013",
+  "name": "Ubud Basaltina Lava Stone 30x60",
+  "slug": "ubud-basaltina-lava-stone-30x60",
+  "category": "flooring",
+  "brand": "Pilar Select",
+  "sku": "PS-FL-BAS-13",
+  "shortDescription": "Batu andesit basalt abu gelap permukaan flamed anti-slip untuk teras dan jalan setapak resort.",
+  "fullDescription": "Batu lava vulkanik padat dengan finishing bakar (flamed) yang kesat meski terkena hujan. Tahan beban tinggi dan tidak mudah berlumut di area outdoor Ubud dan Payangan.",
+  "specifications": {
+    "Ukuran": "30 x 60 cm",
+    "Ketebalan": "20 mm",
+    "Surface Finish": "Flamed Anti-Slip (R12)",
+    "Daya Serap Air": "< 1.2%",
+    "Aplikasi": "Teras, Driveway, Jalan Setapak Resort"
+  },
+  "featuredImage": "../../assets/images/materials/travertine-beige.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "m2"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "mat-024",
+  "name": "Frameless Glass Shower Hinge SS316",
+  "slug": "frameless-glass-shower-hinge-ss316",
+  "category": "hardware",
+  "brand": "BesiArsitek",
+  "sku": "PS-HW-GSH-24",
+  "shortDescription": "Engsel kaca shower tempered 10–12 mm bahan SS316 tahan uap panas dan air sadah.",
+  "fullDescription": "Engsel kaca-ke-tembok 90 derajat dengan mekanisme self-centering pada 15 derajat terakhir. Kuat menahan daun pintu kaca kamar mandi resort hingga 45 kg per pasang.",
+  "specifications": {
+    "Material": "Forged Stainless Steel 316",
+    "Ketebalan Kaca": "10 – 12 mm Tempered",
+    "Kapasitas": "45 kg / pasang",
+    "Finishing": "Brushed Brass / Matte Black PVD",
+    "Aplikasi": "Partisi Kaca Shower Kamar Mandi"
+  },
+  "featuredImage": "../../assets/images/materials/pivot-hinge-316.jpg",
+  "isArchitectApproved": true,
+  "isTikaJayaTested": true,
+  "stockStatus": "in_stock",
+  "unit": "set"
+}
